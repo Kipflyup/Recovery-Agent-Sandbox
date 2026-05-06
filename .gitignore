@@ -1,0 +1,11 @@
+# Runtime / secrets
+.env
+.env.*
+!.env.example
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+.sra-worktrees/
