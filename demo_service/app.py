@@ -30,6 +30,9 @@ def unsafe_divide(numerator: float, denominator: float) -> float:
 
     # Intentional bug for the recovery demo:
     # denominator == 0 currently raises ZeroDivisionError.
+    if denominator == 0:
+        raise ValueError("denominator must not be zero")
+
     return numerator / denominator
 
 
@@ -94,6 +97,12 @@ def create_app(
                 "error": error.name,
                 "message": error.description,
             }, error.code or 500
+
+        if isinstance(error, ValueError):
+            return {
+                "error": "invalid_request",
+                "message": str(error),
+            }, 400
 
         app.logger.exception(
             "Unhandled exception while handling %s %s",
