@@ -3,10 +3,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from service import calculate_total, normalize_discount
+from demo_service.app import create_app
 
-assert normalize_discount("10") == 10
-assert calculate_total(100, 2, "10") == 190
-assert calculate_total(100, 2, "") == 200
-assert calculate_total(100, 2, None) == 200
+
+app = create_app(testing=True)
+client = app.test_client()
+
+resp = client.get("/divide?x=4")
+assert resp.status_code == 200
+assert resp.get_json() == {"result": 25.0}
+
+resp = client.get("/divide?x=0")
+assert resp.status_code in {400, 422}
+
+resp = client.get("/divide?x=")
+assert resp.status_code in {400, 422}
+
 print("sandbox validation passed")
